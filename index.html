@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forge — Luis Felipe Vanegas</title>
+  <meta name="description" content="Platform Engineer and AI Platform Engineer portfolio — Luis Felipe Vanegas. AWS, Terraform, Kubernetes, GitOps, MLOps.">
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/forge-logo.png">
+  <!-- Open Graph / LinkedIn share -->
+  <meta property="og:type"        content="website">
+  <meta property="og:title"       content="Forge — Luis Felipe Vanegas">
+  <meta property="og:description" content="Documenting a deliberate transition from Senior DevOps to Platform Engineer and AI Platform Engineer. AWS · Terraform · Kubernetes · GitOps.">
+  <meta property="og:image"       content="assets/forge-logo.png">
+  <meta name="twitter:card"       content="summary_large_image">
+  <meta name="twitter:title"      content="Forge — Luis Felipe Vanegas">
+  <meta name="twitter:description" content="Documenting a deliberate transition from Senior DevOps to Platform Engineer and AI Platform Engineer.">`
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       PALETTE — drawn from the Forge medallion logo
+       Base:   deep iron/charcoal — the unlit forge
+       Ember:  #E8721A — fire orange, the primary glow
+       Gold:   #F5A000 — hot amber, molten metal highlight
+       Steel:  #6B6059 — warm steel gray, secondary/Phase 0
+       Text:   warm off-white, not cold blue
+
+       Phase 0 → steel  (in progress, observing)
+       Phase 1 → ember  (active build, fire lit)
+       Phase 2 → gold   (apex — molten intelligence)
+    ========================================================= */
+    :root {
+      --base:    #0D0B09;
+      --surface: #181410;
+      --border:  #312A22;
+      --text:    #E4D9CC;
+      --ember:   #E8721A;
+      --gold:    #F5A000;
+      --steel:   #8A7D75;
+    }
+
+    /* =========================================================
+       TYPOGRAPHY
+       Barlow Condensed 700/800: heavy industrial compressed —
+         carries the same stamped-metal weight as the logo text
+       Space Grotesk 400/500/700: clean geometric for body text
+         — readable and modern without feeling cold
+       Space Mono 400/700: monospace for labels, dates, tags,
+         and all technical data — workshop notation feel
+    ========================================================= */
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background-color: var(--base);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+      min-width: 375px;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; }
+
+    /* =========================================================
+       CANVAS — ember particle system (reduced-motion aware)
+    ========================================================= */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #bg-canvas { display: none; }
+      body { background: radial-gradient(ellipse at 30% 60%, #1a1208 0%, #0d0b09 70%); }
+    }
+
+    .site-content { position: relative; z-index: 1; }
+
+    /* =========================================================
+       NAV
+    ========================================================= */
+    #main-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      height: 76px;
+      padding: 0 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.35s, border-bottom 0.35s;
+    }
+
+    #main-nav.scrolled {
+      background: rgba(13, 11, 9, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+    }
+
+    .nav-logo-img {
+      height: 60px;
+      width: 60px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(232, 114, 26, 0.45));
+      transition: filter 0.3s;
+    }
+
+    .nav-logo:hover .nav-logo-img {
+      filter: drop-shadow(0 0 14px rgba(232, 114, 26, 0.75));
+    }
+
+    .nav-logo-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.85rem;
+      letter-spacing: 0.12em;
+      color: var(--ember);
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--steel);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 34px;
+      height: 34px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      height: 2px;
+      background: var(--text);
+      border-radius: 1px;
+      transition: transform 0.25s, opacity 0.25s;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 76px; left: 0; right: 0;
+      z-index: 199;
+      background: rgba(13, 11, 9, 0.97);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2.5rem 1.5rem;
+      flex-direction: column;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--steel);
+      text-decoration: none;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.2s;
+    }
+
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover { color: var(--ember); }
+
+    /* =========================================================
+       SHARED
+    ========================================================= */
+    .section-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 7rem 2.5rem;
+    }
+
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--ember);
+      margin-bottom: 0.5rem;
+      opacity: 0.85;
+    }
+
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3rem);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      margin-bottom: 3rem;
+      color: var(--text);
+    }
+
+    /* thin ember underline beneath section titles */
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 48px;
+      height: 2px;
+      background: var(--ember);
+      margin-top: 0.7rem;
+      opacity: 0.7;
+    }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 120px 2.5rem 5rem;
+    }
+
+    .hero-inner { max-width: 760px; }
+
+    .hero-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.2em;
+      color: var(--ember);
+      margin-bottom: 1.75rem;
+      opacity: 0.75;
+      text-transform: uppercase;
+    }
+
+    .hero-headline-wrap {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.5vw, 2rem);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-headline-logo {
+      /* Match the visual height of the two-line headline block */
+      width:  clamp(110px, 16vw, 210px);
+      height: clamp(110px, 16vw, 210px);
+      object-fit: contain;
+      flex-shrink: 0;
+      /* Black background from the PNG becomes transparent */
+      mix-blend-mode: lighten;
+      filter: drop-shadow(0 0 12px rgba(232,114,26,0.35));
+      transition: filter 0.3s;
+    }
+
+    .hero-headline-logo:hover {
+      filter: drop-shadow(0 0 20px rgba(232,114,26,0.6));
+    }
+
+    .hero-headline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3.2rem, 9vw, 6.5rem);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 0.92;
+      margin-bottom: 0;
+      color: var(--text);
+    }
+
+    .hero-headline em {
+      font-style: normal;
+      color: var(--ember);
+    }
+
+    .hero-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text);
+      line-height: 1.95;
+      margin-bottom: 3rem;
+      max-width: 560px;
+    }
+
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* =========================================================
+       BUTTONS
+    ========================================================= */
+    .btn {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.85rem 1.9rem;
+      border-radius: 2px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--ember);
+      color: var(--base);
+      border-color: var(--ember);
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--ember);
+      box-shadow: 0 0 16px rgba(232,114,26,0.25);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--steel);
+      color: var(--text);
+    }
+
+    /* =========================================================
+       ROADMAP
+    ========================================================= */
+    /* =========================================================
+       MISSION
+    ========================================================= */
+    .mission-statement {
+      font-size: 1.15rem;
+      font-weight: 500;
+      line-height: 1.75;
+      max-width: 740px;
+      color: var(--text);
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mission-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .pillar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .pillar-icon {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--ember);
+      letter-spacing: 0.14em;
+      opacity: 0.7;
+    }
+
+    .pillar-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .pillar-desc {
+      font-size: 0.875rem;
+      color: var(--steel);
+      line-height: 1.75;
+    }
+
+    /* =========================================================
+       PHASE TIMELINE
+    ========================================================= */
+    .phase-timeline {
+      position: relative;
+      margin-bottom: 2.75rem;
+    }
+
+    .timeline-track {
+      position: absolute;
+      top: 29px;
+      left: calc(100% / 6);
+      right: calc(100% / 6);
+      height: 1px;
+      background: var(--border);
+    }
+
+    .timeline-track-fill {
+      position: absolute;
+      left: 0; top: 0;
+      height: 100%;
+      background: linear-gradient(to right, var(--ember), var(--gold));
+      transition: width 1.2s ease;
+    }
+
+    .timeline-nodes {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      z-index: 1;
+    }
+
+    .tnode {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      width: calc(100% / 3);
+    }
+
+    .tnode-icon {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      display: block;
+      transition: filter 0.4s;
+      mix-blend-mode: lighten;
+    }
+
+    .tnode.is-active   .tnode-icon { filter: drop-shadow(0 0 9px rgba(232,114,26,0.8)); }
+    .tnode.is-pending  .tnode-icon { filter: grayscale(1) opacity(0.2); }
+    .tnode.is-complete .tnode-icon { filter: drop-shadow(0 0 5px rgba(245,160,0,0.5)) saturate(0.75); }
+
+    .tnode-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.58rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--steel);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .tnode.is-active   .tnode-label { color: var(--ember); }
+    .tnode.is-complete .tnode-label { color: var(--gold); opacity: 0.75; }
+
+    /* ---- Phase card header icon ------------------------- */
+    .phase-header-icon {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .phase-icon-sm {
+      width: 35px;
+      height: 35px;
+      object-fit: contain;
+      flex-shrink: 0;
+      mix-blend-mode: lighten;
+    }
+
+    /* ---- Project card header icon ----------------------- */
+    .project-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .project-icon-sm {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      flex-shrink: 0;
+      opacity: 0.6;
+    }
+
+    /* =========================================================
+       ROADMAP
+    ========================================================= */
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .phase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid;
+      border-radius: 2px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      /* subtle inner warmth */
+      background: linear-gradient(135deg, #1c1510 0%, var(--surface) 60%);
+    }
+
+    .phase-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .phase-number {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 0.3rem;
+      opacity: 0.6;
+    }
+
+    .phase-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .status-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.56rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.28rem 0.65rem;
+      border-radius: 1px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid;
+    }
+
+    .status-active   { color: var(--ember); background: rgba(232,114,26,0.1);  border-color: rgba(232,114,26,0.35); }
+    .status-pending  { color: var(--steel); background: rgba(107,96,89,0.12); border-color: rgba(107,96,89,0.3);  }
+    .status-complete { color: var(--gold);  background: rgba(245,160,0,0.1);  border-color: rgba(245,160,0,0.35);  }
+
+    .phase-dates {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--steel);
+    }
+
+    .phase-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      flex: 1;
+    }
+
+    .skill-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.57rem;
+      padding: 0.22rem 0.55rem;
+      background: rgba(49,42,34,0.7);
+      border: 1px solid var(--border);
+      border-radius: 1px;
+      color: var(--text);
+      opacity: 0.8;
+    }
+
+    .phase-repo-link {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      text-decoration: none;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      display: block;
+      transition: color 0.2s;
+    }
+
+    .phase-repo-link.disabled {
+      opacity: 0.3;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    /* =========================================================
+       ENGINEERING LOG
+    ========================================================= */
+    .log-filters {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.25rem;
+    }
+
+    .filter-btn {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.4rem 0.9rem;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--steel);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--ember);
+      color: var(--ember);
+    }
+
+    .log-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .log-card {
+      background: linear-gradient(135deg, #1c1510 0%, var(--surface) 60%);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 1.75rem;
+    }
+
+    .log-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .log-date {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--steel);
+    }
+
+    .log-phase-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.56rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 1px;
+      border: 1px solid;
+    }
+
+    .phase-tag-0 { color: var(--steel); background: rgba(107,96,89,0.15);  border-color: rgba(107,96,89,0.3);  }
+    .phase-tag-1 { color: var(--ember); background: rgba(232,114,26,0.1);  border-color: rgba(232,114,26,0.3); }
+    .phase-tag-2 { color: var(--gold);  background: rgba(245,160,0,0.1);   border-color: rgba(245,160,0,0.3);  }
+
+    .log-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+    }
+
+    .log-summary {
+      font-size: 0.875rem;
+      color: var(--steel);
+      line-height: 1.75;
+      margin-bottom: 0.85rem;
+    }
+
+    .log-ref-link {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--ember);
+      text-decoration: none;
+    }
+
+    .log-ref-link:hover { text-decoration: underline; }
+
+    .log-empty {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--steel);
+      text-align: center;
+      padding: 3.5rem 0;
+      border: 1px dashed var(--border);
+      border-radius: 2px;
+    }
+
+    /* =========================================================
+       PROJECTS
+    ========================================================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      background: linear-gradient(135deg, #1c1510 0%, var(--surface) 60%);
+      border: 1px solid var(--border);
+      border-left: 3px solid;
+      border-radius: 2px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .project-name {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .project-desc {
+      font-size: 0.86rem;
+      color: var(--steel);
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+    .project-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.56rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.5rem;
+      background: rgba(49,42,34,0.7);
+      border: 1px solid var(--border);
+      border-radius: 1px;
+      color: var(--text);
+      opacity: 0.75;
+    }
+
+    .project-progress-wrap { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    .progress-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--steel);
+    }
+
+    .progress-track {
+      height: 2px;
+      background: var(--border);
+      border-radius: 1px;
+      overflow: hidden;
+    }
+
+    .progress-fill { height: 100%; border-radius: 1px; }
+
+    .project-gh-link {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      text-decoration: none;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      display: block;
+      transition: opacity 0.2s;
+    }
+
+    .project-gh-link:hover { opacity: 0.7; }
+
+    /* =========================================================
+       CONTACT
+    ========================================================= */
+    #contact .section-wrap {
+      text-align: center;
+      padding-top: 6rem;
+      padding-bottom: 6rem;
+    }
+
+    #contact .section-title::after { margin: 0.7rem auto 0; }
+
+    .contact-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-context {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--steel);
+      letter-spacing: 0.04em;
+    }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .footer-logo {
+      height: 22px;
+      width: 22px;
+      object-fit: contain;
+      opacity: 0.5;
+      filter: drop-shadow(0 0 3px rgba(232,114,26,0.3));
+    }
+
+    .footer-text {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--steel);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.6;
+    }
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+    @media (max-width: 900px) {
+      .phase-grid      { grid-template-columns: repeat(2, 1fr); }
+      .projects-grid   { grid-template-columns: repeat(2, 1fr); }
+      .mission-pillars { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links  { display: none; }
+      .hamburger  { display: flex; }
+      .section-wrap { padding: 5rem 1.5rem; }
+      #hero { padding: 110px 1.5rem 4rem; }
+    }
+
+    @media (max-width: 540px) {
+      .phase-grid      { grid-template-columns: 1fr; }
+      .projects-grid   { grid-template-columns: 1fr; }
+      .mission-pillars { grid-template-columns: 1fr; }
+      #main-nav { padding: 0 1.5rem; }
+      footer { padding: 1.5rem; }
+    }
+
+    /* =========================================================
+       SCROLL PROGRESS BAR
+    ========================================================= */
+    #scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(to right, var(--ember), var(--gold));
+      z-index: 300;
+      pointer-events: none;
+      transition: width 0.1s linear;
+    }
+
+    /* =========================================================
+       SCROLL REVEAL
+    ========================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* =========================================================
+       ACTIVE NAV LINK
+    ========================================================= */
+    .nav-links a.active { color: var(--ember); }
+    .mobile-menu a.active { color: var(--ember); }
+
+    /* =========================================================
+       FOCUS VISIBLE — keyboard navigation
+    ========================================================= */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--ember);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    /* =========================================================
+       CARD HOVER LIFT
+    ========================================================= */
+    .phase-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-left-color 0.22s ease;
+      cursor: default;
+    }
+    .phase-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+    }
+    .project-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+    }
+    .log-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .log-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.3);
+    }
+
+    /* =========================================================
+       HERO SCROLL CUE
+    ========================================================= */
+    .hero-scroll-cue {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      opacity: 0.45;
+      animation: cue-pulse 2.2s ease-in-out infinite;
+      text-decoration: none;
+      color: var(--steel);
+    }
+    .hero-scroll-cue:hover { opacity: 0.75; }
+    .cue-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.58rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+    .cue-chevron {
+      width: 14px;
+      height: 14px;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg);
+      animation: cue-bounce 2.2s ease-in-out infinite;
+    }
+    @keyframes cue-bounce {
+      0%, 100% { transform: rotate(45deg) translateY(0); }
+      50%       { transform: rotate(45deg) translateY(4px); }
+    }
+    @keyframes cue-pulse {
+      0%, 100% { opacity: 0.45; }
+      50%       { opacity: 0.7;  }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-scroll-cue { animation: none; }
+      .cue-chevron     { animation: none; }
+    }
+
+    /* =========================================================
+       BACK TO TOP
+    ========================================================= */
+    #back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 150;
+      width: 42px;
+      height: 42px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--steel);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, color 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    #back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #back-to-top:hover {
+      color: var(--ember);
+      border-color: var(--ember);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================================
+       FILTER BADGE COUNT
+    ========================================================= */
+    .filter-count {
+      display: inline-block;
+      font-size: 0.5rem;
+      opacity: 0.65;
+      margin-left: 0.3rem;
+    }
+
+    /* =========================================================
+       PROGRESS TOOLTIP
+    ========================================================= */
+    .progress-track {
+      position: relative;
+    }
+    .progress-track[data-tip]:hover::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--steel);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.58rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 2px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* =========================================================
+       HERO — position relative for scroll cue
+    ========================================================= */
+    #hero { position: relative; }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll progress bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Animated background canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="site-content">
+
+    <!-- NAV ================================================== -->
+    <nav id="main-nav">
+      <a href="#hero" class="nav-logo">
+        <img src="assets/forge-logo.png" alt="Forge medallion" class="nav-logo-img">
+        <span class="nav-logo-text">Forge</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#mission">Mission</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#log">Log</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#mission">Mission</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#log">Log</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <!-- HERO ================================================= -->
+    <section id="hero">
+      <div class="hero-inner">
+        <p class="hero-eyebrow">// forge — engineering log</p>
+        <div class="hero-headline-wrap">
+          <img src="assets/forge-logo.png" class="hero-headline-logo" alt="Forge">
+          <h1 class="hero-headline">
+            Forged in<br>
+            <em>production.</em>
+          </h1>
+        </div>
+        <p class="hero-sub">
+          Senior DevOps &nbsp;→&nbsp; Platform Engineer &nbsp;→&nbsp; AI Platform Engineer
+        </p>
+        <div class="hero-ctas">
+          <a href="#roadmap" class="btn btn-primary">View Roadmap</a>
+          <a href="https://github.com/fpipee" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
+        </div>
+      </div>
+      <a href="#mission" class="hero-scroll-cue" aria-label="Scroll down">
+        <span class="cue-label">Scroll</span>
+        <span class="cue-chevron"></span>
+      </a>
+    </section>
+
+    <!-- MISSION ============================================= -->
+    <section id="mission">
+      <div class="section-wrap reveal mission-wrap">
+        <p class="section-label">// mission</p>
+        <h2 class="section-title">The Goal</h2>
+        <div class="mission-body">
+          <p class="mission-statement">
+            This repository documents a deliberate, public transition from
+            Senior DevOps Engineer to Platform Engineer — and then to
+            AI Platform Engineer.
+          </p>
+          <div class="mission-pillars">
+            <div class="pillar">
+              <span class="pillar-icon">01</span>
+              <h3 class="pillar-title">Study the topics</h3>
+              <p class="pillar-desc">Each phase maps to a focused curriculum of skills acquired through hands-on work — not certifications, not tutorials. Real systems, real decisions.</p>
+            </div>
+            <div class="pillar">
+              <span class="pillar-icon">02</span>
+              <h3 class="pillar-title">Build the projects</h3>
+              <p class="pillar-desc">Every concept gets a GitHub repository. The code ships. The infra runs. Progress is tracked publicly so the work speaks for itself.</p>
+            </div>
+            <div class="pillar">
+              <span class="pillar-icon">03</span>
+              <h3 class="pillar-title">Document in real time</h3>
+              <p class="pillar-desc">The engineering log captures weekly progress — what was learned, what broke, what shipped. No polished retrospectives. Raw process, honest record.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROADMAP ============================================== -->
+    <section id="roadmap">
+      <div class="section-wrap reveal">
+        <p class="section-label">// roadmap</p>
+        <h2 class="section-title">Transition Phases</h2>
+        <div class="phase-timeline" id="phase-timeline">
+          <div class="timeline-track">
+            <div class="timeline-track-fill" id="timeline-fill"></div>
+          </div>
+          <div class="timeline-nodes" id="timeline-nodes"></div>
+        </div>
+        <div class="phase-grid" id="phase-grid"></div>
+      </div>
+    </section>
+
+    <!-- LOG ================================================== -->
+    <section id="log">
+      <div class="section-wrap reveal">
+        <p class="section-label">// engineering log</p>
+        <h2 class="section-title">Weekly Devlog</h2>
+        <div class="log-filters" id="log-filters"></div>
+        <div class="log-feed" id="log-feed"></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS ============================================= -->
+    <section id="projects">
+      <div class="section-wrap reveal">
+        <p class="section-label">// projects</p>
+        <h2 class="section-title">Active Repositories</h2>
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT ============================================== -->
+    <section id="contact">
+      <div class="section-wrap reveal">
+        <p class="section-label">// contact</p>
+        <h2 class="section-title">Let's build<br>something.</h2>
+        <div class="contact-buttons" id="contact-buttons"></div>
+        <p class="contact-context">Open to Platform Engineer and AI Platform Engineer roles — US remote</p>
+      </div>
+    </section>
+
+    <footer>
+      <img src="assets/forge-logo.png" alt="" class="footer-logo" aria-hidden="true">
+      <p class="footer-text">Forge &middot; Built by Luis Felipe Vanegas</p>
+    </footer>
+
+  </div>
+
+  <!-- Back to top -->
+  <button id="back-to-top" aria-label="Back to top">&#8593;</button>
+
+  <script>
+    /* =========================================================
+       CONFIG — EDIT THIS OBJECT TO UPDATE SITE CONTENT
+       =========================================================
+
+       phases[]   Roadmap cards.
+                  status: "active" | "pending" | "complete"
+
+       log[]      Devlog entries. Add NEW entries at the TOP
+                  (newest first). link: url string or null.
+
+       projects[] Active repos. progress: integer 0–100.
+                  phase: 0 | 1 | 2
+
+       contact[]  Contact buttons. external: true | false
+
+       ——————————————————————————————————————————————————————
+       Do not modify anything below the CONFIG object unless
+       you intend to change how the site renders.
+    ========================================================= */
+    const CONFIG = {
+
+      phases: [
+        {
+          number: 0,
+          name: "Onboarding and Base",
+          dates: "Weeks 1–6 · Jun 23 – Aug 01, 2025",
+          status: "active",
+          skills: [
+            "Onboarding",
+            "Context mapping",
+            "GitOps fundamentals",
+            "Platform Engineering concepts",
+            "k3d",
+            "ArgoCD tutorial"
+          ],
+          repo: null,
+          repoLabel: "repo coming soon"
+        },
+        {
+          number: 1,
+          name: "Platform Engineer",
+          dates: "Weeks 7–20 + hardening · Aug 04 – Nov 2025",
+          status: "pending",
+          skills: [
+            "EKS",
+            "ArgoCD",
+            "App of Apps",
+            "Terraform modules",
+            "GitHub Actions OIDC",
+            "Developer self-service",
+            "Datadog IaC",
+            "FinOps",
+            "HPA",
+            "Runbooks",
+            "Cilium CNI",
+            "Network Policies",
+            "RBAC multi-tenancy",
+            "Resource Quotas",
+            "External Secrets Operator",
+            "Kyverno policy-as-code",
+            "Argo Rollouts canary"
+          ],
+          repo: "https://github.com/fpipee/platform-core",
+          repoLabel: "platform-core"
+        },
+        {
+          number: 2,
+          name: "AI Platform Engineer",
+          dates: "Weeks 21–36 · Nov 10, 2025 – Feb 26, 2026",
+          status: "pending",
+          skills: [
+            "MLflow",
+            "SageMaker",
+            "Ray Serve",
+            "Kubeflow",
+            "Model serving",
+            "Bedrock",
+            "AI services as platform",
+            "Feature stores",
+            "LLMOps"
+          ],
+          repo: "https://github.com/fpipee/ai-platform-services",
+          repoLabel: "ai-platform-services"
+        }
+      ],
+
+      log: [
+        // Add new entries HERE at the top — newest first.
+        {
+          date: "2025-06-23",
+          phase: 0,
+          title: "Day 1 — The plan is set, execution begins",
+          summary: "First week at the new role as Senior DevOps. The goal right now is not to shine — it is to map the system, understand team pain points, and identify what platform thinking would solve. The transition to Platform Engineer starts by observing, not acting.",
+          link: null
+        }
+      ],
+
+      projects: [
+        {
+          name: "platform-core",
+          description: "Internal Developer Platform on AWS — versioned Terraform modules, GitOps with ArgoCD on EKS, developer self-service layer, observability as code.",
+          tags: ["Terraform", "EKS", "ArgoCD", "AWS", "GitOps", "Datadog", "Python"],
+          progress: 0,
+          link: "https://github.com/fpipee/platform-core",
+          phase: 1
+        },
+        {
+          name: "ai-platform-services",
+          description: "AI workloads as consumable services — voice agent, embeddings API, and model serving built on the Phase 1 platform foundation.",
+          tags: ["Bedrock", "MLflow", "Ray Serve", "API Gateway", "Python"],
+          progress: 0,
+          link: "https://github.com/fpipee/ai-platform-services",
+          phase: 2
+        },
+        {
+          name: "finops-scanner",
+          description: "Lambda + Python that detects underutilized AWS resources and auto-generates a weekly cost report delivered to S3.",
+          tags: ["Python", "Lambda", "AWS Cost Explorer", "Terraform"],
+          progress: 0,
+          link: "https://github.com/fpipee/finops-scanner",
+          phase: 1
+        }
+      ],
+
+      contact: [
+        { label: "LinkedIn", href: "https://linkedin.com/in/felipe-vanegas1", external: true  },
+        { label: "GitHub",   href: "https://github.com/fpipee",              external: true  },
+        { label: "Email",    href: "mailto:felipe021793@gmail.com",           external: false }
+      ]
+
+    };
+
+    /* =========================================================
+       RENDER — do not edit below unless changing site behavior
+    ========================================================= */
+
+    const PHASE_COLOR = {
+      0: "#6B6059",   // steel
+      1: "#E8721A",   // ember
+      2: "#F5A000"    // gold
+    };
+
+    function esc(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // ---- Roadmap ------------------------------------------
+    // ---- Phase timeline -----------------------------------
+    function renderTimeline() {
+      const nodes = document.getElementById("timeline-nodes");
+      const fill  = document.getElementById("timeline-fill");
+
+      // Count completed phases to determine line fill
+      const total    = CONFIG.phases.length;
+      const complete = CONFIG.phases.filter(p => p.status === "complete").length;
+      // Line spans between outer nodes (node 0 to node N-1 = 100%)
+      // Each completed phase fills one segment (100% / (total-1))
+      const pct = total > 1 ? (complete / (total - 1)) * 100 : 0;
+      fill.style.width = pct + "%";
+
+      nodes.innerHTML = CONFIG.phases.map(p => {
+        const cls   = "is-" + p.status;
+        const color = PHASE_COLOR[p.number] || PHASE_COLOR[0];
+        return `
+<div class="tnode ${cls}">
+  <img src="assets/forge-smith.png" class="tnode-icon" alt="Phase ${p.number}">
+  <div class="tnode-label" style="color:${p.status === 'active' ? 'var(--ember)' : ''};">
+    Phase ${p.number}<br>${esc(p.name)}
+  </div>
+</div>`;
+      }).join("");
+    }
+
+    function renderPhases() {
+      const grid = document.getElementById("phase-grid");
+      grid.innerHTML = CONFIG.phases.map(p => {
+        const color  = PHASE_COLOR[p.number] || PHASE_COLOR[0];
+        const badge  = "status-" + p.status;
+        const skills = p.skills.map(s => `<span class="skill-tag">${esc(s)}</span>`).join("");
+        const repo   = p.repo
+          ? `<a href="${esc(p.repo)}" target="_blank" rel="noopener noreferrer"
+                class="phase-repo-link" style="color:${color};">→ ${esc(p.repoLabel)}</a>`
+          : `<span class="phase-repo-link disabled" style="color:${color};">→ ${esc(p.repoLabel)}</span>`;
+
+        // Phase icon opacity: active = full, complete = 0.85, pending = 0.25
+        const iconOpacity = p.status === "active" ? 1 : p.status === "complete" ? 0.85 : 0.25;
+        const iconFilter  = p.status === "active"
+          ? "drop-shadow(0 0 6px rgba(232,114,26,0.65))"
+          : p.status === "complete"
+          ? "drop-shadow(0 0 3px rgba(245,160,0,0.4)) saturate(0.7)"
+          : "grayscale(1)";
+
+        return `
+<div class="phase-card" style="border-left-color:${color};">
+  <div class="phase-card-top">
+    <div>
+      <div class="phase-header-icon">
+        <img src="assets/forge-smith.png" class="phase-icon-sm"
+             alt="" style="opacity:${iconOpacity}; filter:${iconFilter};">
+        <div class="phase-number" style="color:${color};">Phase ${p.number}</div>
+      </div>
+      <div class="phase-name">${esc(p.name)}</div>
+    </div>
+    <span class="status-badge ${badge}">${esc(p.status)}</span>
+  </div>
+  <div class="phase-dates">${esc(p.dates)}</div>
+  <div class="phase-skills">${skills}</div>
+  ${repo}
+</div>`;
+      }).join("");
+    }
+
+    // ---- Engineering Log ----------------------------------
+    let activeFilter = "all";
+
+    function renderLogFilters() {
+      const wrap = document.getElementById("log-filters");
+      const filters = [
+        { key: "all", label: "All" },
+        { key: "0",   label: "Phase 0" },
+        { key: "1",   label: "Phase 1" },
+        { key: "2",   label: "Phase 2" }
+      ];
+      wrap.innerHTML = filters.map(f => {
+        const count = f.key === "all"
+          ? CONFIG.log.length
+          : CONFIG.log.filter(e => String(e.phase) === f.key).length;
+        return `<button class="filter-btn${f.key === activeFilter ? " active" : ""}"
+                 data-filter="${f.key}">${f.label}<span class="filter-count">(${count})</span></button>`;
+      }).join("");
+      wrap.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.dataset.filter;
+          renderLogFilters();
+          renderLog();
+        });
+      });
+    }
+
+    function renderLog() {
+      const feed = document.getElementById("log-feed");
+      const entries = activeFilter === "all"
+        ? CONFIG.log
+        : CONFIG.log.filter(e => String(e.phase) === activeFilter);
+      if (!entries.length) {
+        feed.innerHTML = `<div class="log-empty">// no entries for this phase yet</div>`;
+        return;
+      }
+      feed.innerHTML = entries.map(e => {
+        const link = e.link
+          ? `<a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer"
+                class="log-ref-link">→ ${esc(e.linkLabel || "View reference")}</a>`
+          : "";
+        return `
+<div class="log-card">
+  <div class="log-card-meta">
+    <span class="log-date">${esc(e.date)}</span>
+    <span class="log-phase-tag phase-tag-${e.phase}">Phase ${e.phase}</span>
+  </div>
+  <h3 class="log-title">${esc(e.title)}</h3>
+  <p class="log-summary">${esc(e.summary)}</p>
+  ${link}
+</div>`;
+      }).join("");
+    }
+
+    // ---- Projects -----------------------------------------
+    function renderProjects() {
+      const grid = document.getElementById("projects-grid");
+      // Map phase to its start date for tooltip
+      const phaseStart = { 0: "Jun 2025", 1: "Aug 2025", 2: "Nov 2025" };
+      grid.innerHTML = CONFIG.projects.map(proj => {
+        const color   = PHASE_COLOR[proj.phase] || PHASE_COLOR[1];
+        const tags    = proj.tags.map(t => `<span class="project-tag">${esc(t)}</span>`).join("");
+        const tipText = proj.progress === 0
+          ? `Not started — Phase ${proj.phase} begins ${phaseStart[proj.phase] || ""}`
+          : `${proj.progress}% complete`;
+        return `
+<div class="project-card" style="border-left-color:${color};">
+  <div class="project-header">
+    <img src="assets/forge-logo.png" class="project-icon-sm" alt=""
+         style="filter:drop-shadow(0 0 4px ${color}88);">
+    <div class="project-name">${esc(proj.name)}</div>
+  </div>
+  <p class="project-desc">${esc(proj.description)}</p>
+  <div class="project-tags">${tags}</div>
+  <div class="project-progress-wrap">
+    <div class="progress-label-row">
+      <span>Progress</span><span>${proj.progress}%</span>
+    </div>
+    <div class="progress-track" data-tip="${esc(tipText)}">
+      <div class="progress-fill" style="width:${proj.progress}%; background:${color};"></div>
+    </div>
+  </div>
+  <a href="${esc(proj.link)}" target="_blank" rel="noopener noreferrer"
+     class="project-gh-link" style="color:${color};">→ View on GitHub</a>
+</div>`;
+      }).join("");
+    }
+
+    // ---- Contact ------------------------------------------
+    function renderContact() {
+      const wrap = document.getElementById("contact-buttons");
+      wrap.innerHTML = CONFIG.contact.map(c => {
+        const ext = c.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+        return `<a href="${esc(c.href)}"${ext} class="btn btn-outline">${esc(c.label)}</a>`;
+      }).join("");
+    }
+
+    // ---- Init ---------------------------------------------
+    renderTimeline();
+    renderPhases();
+    renderLogFilters();
+    renderLog();
+    renderProjects();
+    renderContact();
+
+    /* =========================================================
+       NAV
+    ========================================================= */
+    const mainNav = document.getElementById("main-nav");
+
+    /* ---- Scroll progress bar + nav frost + back-to-top --- */
+    const progressBar = document.getElementById("scroll-progress");
+    const backToTop   = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", () => {
+      const scrolled = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+
+      // Nav frost
+      mainNav.classList.toggle("scrolled", scrolled > 8);
+
+      // Progress bar
+      progressBar.style.width = (maxScroll > 0 ? (scrolled / maxScroll) * 100 : 0) + "%";
+
+      // Back-to-top visibility
+      backToTop.classList.toggle("visible", scrolled > 500);
+    }, { passive: true });
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    const hamburger  = document.getElementById("hamburger");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    hamburger.addEventListener("click", () => {
+      const open = mobileMenu.classList.toggle("open");
+      hamburger.classList.toggle("open", open);
+    });
+
+    mobileMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.remove("open");
+        hamburger.classList.remove("open");
+      });
+    });
+
+    /* =========================================================
+       SCROLL REVEAL — fade + slide-up on enter viewport
+    ========================================================= */
+    (function initReveal() {
+      const els = document.querySelectorAll(".reveal");
+      if (!els.length) return;
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add("visible");
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(el => io.observe(el));
+    })();
+
+    /* =========================================================
+       ACTIVE NAV — highlight link for visible section
+    ========================================================= */
+    (function initActiveNav() {
+      const sections = document.querySelectorAll("section[id]");
+      const navLinks = document.querySelectorAll(".nav-links a, .mobile-menu a");
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            navLinks.forEach(a => {
+              a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id);
+            });
+          }
+        });
+      }, { rootMargin: "-40% 0px -55% 0px" });
+
+      sections.forEach(s => io.observe(s));
+    })();
+
+    /* =========================================================
+       PULSE GRID SYSTEM
+       A fixed dot grid sits at rest in near-invisible charcoal.
+       Periodic circular pulse waves emanate from random origin
+       points — as each wave ring passes over a dot, that dot
+       briefly glows ember/amber before returning to rest.
+       The result reads like a sonar ping, a network topology
+       scan, or an infrastructure heartbeat — clean, technical,
+       and appropriate for a US platform-engineering audience.
+       Disabled entirely when prefers-reduced-motion is set.
+    ========================================================= */
+    (function initPulseGrid() {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) return;
+
+      const canvas = document.getElementById("bg-canvas");
+      const ctx    = canvas.getContext("2d");
+
+      let W = 0, H = 0;
+      let dots  = [];
+      let waves = [];
+      let spawnTimer = 20;   // frames until first wave
+      let lastTick   = 0;
+
+      const GRID_GAP      = 38;    // px between dots
+      const DOT_R         = 1.1;   // resting dot radius
+      const DOT_ALPHA     = 0.07;  // resting opacity
+      const WAVE_SPEED    = 1.6;   // px expanded per frame
+      const RING_WIDTH    = 55;    // px — width of the glowing band
+      const WAVE_PEAK     = 0.62;  // max added alpha at ring center
+      const SPAWN_MIN     = 90;    // frames between spawns (min)
+      const SPAWN_RANGE   = 70;    // randomness on top
+      const TARGET_FPS    = 60;
+      const FRAME_MS      = 1000 / TARGET_FPS;
+
+      /* ---- Build dot grid -------------------------------- */
+      function buildGrid() {
+        dots = [];
+        const cols = Math.ceil(W / GRID_GAP) + 1;
+        const rows = Math.ceil(H / GRID_GAP) + 1;
+        // Offset alternating rows slightly for a more organic feel
+        for (let row = 0; row <= rows; row++) {
+          const offsetX = (row % 2 === 0) ? 0 : GRID_GAP * 0.5;
+          for (let col = 0; col <= cols; col++) {
+            dots.push({ x: col * GRID_GAP + offsetX, y: row * GRID_GAP });
+          }
+        }
+      }
+
+      /* ---- Spawn a new pulse wave ------------------------ */
+      function spawnWave() {
+        // Origins biased toward center so waves reach all edges
+        const cx = W * (0.15 + Math.random() * 0.70);
+        const cy = H * (0.15 + Math.random() * 0.70);
+        // Max radius: enough to cross the whole viewport
+        const maxR = Math.hypot(
+          Math.max(cx, W - cx),
+          Math.max(cy, H - cy)
+        ) * 1.05;
+        waves.push({ cx, cy, r: 0, maxR });
+      }
+
+      /* ---- Render loop ----------------------------------- */
+      function tick(ts) {
+        requestAnimationFrame(tick);
+        if (ts - lastTick < FRAME_MS) return;
+        lastTick = ts;
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Spawn timer
+        spawnTimer--;
+        if (spawnTimer <= 0) {
+          spawnWave();
+          spawnTimer = SPAWN_MIN + Math.floor(Math.random() * SPAWN_RANGE);
+        }
+
+        // Advance waves, remove expired
+        for (let i = waves.length - 1; i >= 0; i--) {
+          waves[i].r += WAVE_SPEED;
+          if (waves[i].r - RING_WIDTH * 0.5 > waves[i].maxR) {
+            waves.splice(i, 1);
+          }
+        }
+
+        // Draw each dot
+        for (const d of dots) {
+          let glow = 0;
+
+          for (const w of waves) {
+            const dist = Math.hypot(d.x - w.cx, d.y - w.cy);
+            const delta = dist - w.r;                    // signed dist from ring center
+            if (delta > -RING_WIDTH * 0.5 && delta < RING_WIDTH * 0.5) {
+              // Smooth bell curve across ring width
+              const u = 1 - Math.abs(delta) / (RING_WIDTH * 0.5);
+              const bell = u * u * (3 - 2 * u);         // smoothstep
+              // Fade wave out as it expands
+              const age  = 1 - (w.r / w.maxR);
+              glow = Math.max(glow, bell * WAVE_PEAK * age);
+            }
+          }
+
+          const alpha = DOT_ALPHA + glow;
+
+          // Interpolate color: steel at rest → ember at peak glow
+          // steel  = rgb(107, 96, 89)
+          // ember  = rgb(232,114, 26)
+          const t = Math.min(glow / WAVE_PEAK, 1);
+          const r = Math.round(107 + t * (232 - 107));
+          const g = Math.round( 96 + t * (114 -  96));
+          const b = Math.round( 89 + t * ( 26 -  89));
+
+          const radius = DOT_R + t * 0.8;   // dots swell slightly as the wave hits
+
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${r},${g},${b},${alpha.toFixed(3)})`;
+          ctx.fill();
+        }
+      }
+
+      /* ---- Resize ---------------------------------------- */
+      function resize() {
+        W = canvas.width  = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+        buildGrid();
+      }
+
+      window.addEventListener("resize", resize, { passive: true });
+      resize();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
